@@ -1,0 +1,23 @@
+<!DOCTYPE html>
+<html>
+<head>
+  <title>চ্যাট অ্যাপ</title>
+</head>
+<body>
+  <div id="messages"></div>
+  <input type="text" id="message-input" placeholder="লিখুন...">
+  <button onclick="sendMessage()">পাঠান</button>
+
+  <script>
+    function sendMessage() {
+      const input = document.getElementById('message-input');
+      const message = input.value;
+      if (message.trim() !== "") {
+        const messagesDiv = document.getElementById('messages');
+        messagesDiv.innerHTML += `<p>${message}</p>`;
+        input.value = '';
+      }
+    }
+  </script>
+</body>
+</html>
