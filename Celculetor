@@ -1,0 +1,64 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<style>
+  body { display: flex; justify-content: center; align-items: center; height: 100vh; font-family: sans-serif; }
+  .calculator { display: grid; grid-template-columns: repeat(4, 1fr); gap: 10px; width: 300px; padding: 20px; border: 1px solid #ccc; border-radius: 10px; }
+  #display { grid-column: span 4; height: 40px; text-align: right; margin-bottom: 10px; padding: 5px; font-size: 1.5rem; }
+  button { padding: 20px; font-size: 1.2rem; cursor: pointer; }
+</style>
+</head>
+<body>
+
+<div class="calculator">
+  <input type="text" id="display" disabled>
+  <button onclick="clearDisplay()">C</button>
+  <button onclick="appendToDisplay('/')">/</button>
+  <button onclick="appendToDisplay('*')">*</button>
+  <button onclick="deleteLast()">DEL</button>
+  
+  <button onclick="appendToDisplay('7')">7</button>
+  <button onclick="appendToDisplay('8')">8</button>
+  <button onclick="appendToDisplay('9')">9</button>
+  <button onclick="appendToDisplay('-')">-</button>
+  
+  <button onclick="appendToDisplay('4')">4</button>
+  <button onclick="appendToDisplay('5')">5</button>
+  <button onclick="appendToDisplay('6')">6</button>
+  <button onclick="appendToDisplay('+')">+</button>
+  
+  <button onclick="appendToDisplay('1')">1</button>
+  <button onclick="appendToDisplay('2')">2</button>
+  <button onclick="appendToDisplay('3')">3</button>
+  <button onclick="calculate()">=</button>
+  
+  <button onclick="appendToDisplay('0')" style="grid-column: span 2;">0</button>
+  <button onclick="appendToDisplay('.')">.</button>
+</div>
+
+<script>
+  const display = document.getElementById('display');
+
+  function appendToDisplay(value) {
+    display.value += value;
+  }
+
+  function clearDisplay() {
+    display.value = '';
+  }
+
+  function deleteLast() {
+    display.value = display.value.slice(0, -1);
+  }
+
+  function calculate() {
+    try {
+      display.value = eval(display.value);
+    } catch {
+      display.value = 'Error';
+    }
+  }
+</script>
+
+</body>
+</html>
